@@ -1,0 +1,64 @@
+﻿@model IEnumerable<GLMS.Web.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "Service Requests";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-clipboard-check-fill text-warning"></i>Service Requests</h2>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No request yet. Do creat one from a contracts details page.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover shadow-sm align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Client</th>
+                    <th>Description</th>
+                    <th>Cost (USD)</th>
+                    <th>Cost (ZAR)</th>
+                    <th>Rate Used</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var req in Model)
+                {
+                    <tr>
+                        <td>@req.Id</td>
+                        <td>@req.Contract?.Client?.Name</td>
+                        <td>
+                            <span title="@req.Description">
+                                @(req.Description.Length > 50 ? req.Description[..50] + "..." : req.Description)
+                            </span>
+                        </td>
+                        <td>$@req.OriginalCostUSD.ToString("N2")</td>
+                        <td class="fw-semibold">R @req.CostInZAR.ToString("N2")</td>
+                        <td><small class="text-muted">@req.ExchangeRateUsed.ToString("F4")</small></td>
+                        <td>
+                            <span class="badge bg-@(req.Status switch {
+                                GLMS.Web.Models.ServiceRequestStatus.Pending => "warning",
+                                GLMS.Web.Models.ServiceRequestStatus.InProgress => "info",
+                                GLMS.Web.Models.ServiceRequestStatus.Completed => "success",
+                                _ => "danger"
+                            })">@req.Status</span>
+                        </td>
+                        <td>@req.CreatedAt.ToLocalTime().ToShortDateString()</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@req.Id" class="btn btn-sm btn-outline-info">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

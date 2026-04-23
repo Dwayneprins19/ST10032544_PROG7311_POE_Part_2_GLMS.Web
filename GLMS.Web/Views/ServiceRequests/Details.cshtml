@@ -1,0 +1,69 @@
+﻿@model GLMS.Web.Models.ServiceRequest
+@{
+    ViewData["Title"] = $"Service Request #{Model.Id}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-clipboard-check-fill text-warning"></i>Service Request #@Model.Id</h2>
+    <a asp-controller="Contracts" asp-action="Details" asp-route-id="@Model.ContractId" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Back to the contract
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-dark text-white">Request Details</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Client</dt>
+                    <dd class="col-sm-7">@Model.Contract?.Client?.Name</dd>
+                    <dt class="col-sm-5">Service Level</dt>
+                    <dd class="col-sm-7">@Model.Contract?.ServiceLevel</dd>
+                    <dt class="col-sm-5">Description</dt>
+                    <dd class="col-sm-7">@Model.Description</dd>
+                    <dt class="col-sm-5">Original Cost (USD)</dt>
+                    <dd class="col-sm-7">@Model.OriginalCostUSD.ToString("N2")</dd>
+                    <dt class="col-sm-5">Exchange Rate</dt>
+                    <dd class="col-sm-7">@Model.ExchangeRateUsed.ToString("F4")</dd>
+                    <dt class="col-sm-5">Final Cost (ZAR)</dt>
+                    <dd class="col-sm-7 fs-5 fw-bold text-success">@Model.CostInZAR.ToString("N2")</dd>
+                    <dt class="col-sm-5">Status</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge bg-@(Model.Status switch {
+                            GLMS.Web.Models.ServiceRequestStatus.Pending => "warning",
+                            GLMS.Web.Models.ServiceRequestStatus.InProgress => "info",
+                            GLMS.Web.Models.ServiceRequestStatus.Completed => "success",
+                            _ => "danger"
+                        }) fs-6">@Model.Status</span>
+                    </dd>
+                    <dt class="col-sm-5">Created</dt>
+                    <dd class="col-sm-7">@Model.CreatedAt.ToLocalTime().ToString("f")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-dark text-white">Update Status</div>
+            <div class="card-body">
+                <form asp-action="UpdateStatus" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="mb-3">
+                        <select name="newStatus" class="form-select" asp-items="Html.GetEnumSelectList<GLMS.Web.Models.ServiceRequestStatus>()"></select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-arrow-repeat"></i> Update Status
+                    </button>
+                </form>
+            </div>
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-outline-danger w-100" onclick="return confirm('Delete this service request?')">
+                    <i class=" bi bi-trash"></i> Delete Request
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

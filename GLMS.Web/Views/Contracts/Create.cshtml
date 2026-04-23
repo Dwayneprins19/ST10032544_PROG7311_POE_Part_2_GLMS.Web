@@ -1,0 +1,72 @@
+﻿@model GLMS.Web.Models.Contract
+@{
+    ViewData["Title"] = "New Contract";
+}
+
+<h2><i class="bi bi-file-plus-fill text-success"></i> New Contract</h2>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="ClientId" class="form-label fw-semibold">Client</label>
+                <select asp-for="ClientId" asp-items="ViewBag.ClientId" class="form-select">
+                    <option value=""> Please select a Client </option>
+                </select>
+                <span asp-validation-for="ClientId" class="text-danger small"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StartDate" class="form-label fw-semibold"></label>
+                    <input asp-for="StartDate" class="form-control" type="date"/>
+                    <span asp-validation-for="StartDate" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EndDate" class="form-label fw-semibold"></label>
+                    <input asp-for="EndDate" class="form-control" type="date"/>
+                    <span asp-validation-for="EndDate" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Status" class="form-label fw-semibold"></label>
+                    <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<GLMS.Web.Models.ContractStatus>()"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ServiceLevel" class="form-label fw-semibold"></label>
+                    <select asp-for="ServiceLevel" class="form-select">
+                        <option value=""> Please select a Service Level </option>
+                        <option>Standard Freight</option>
+                        <option>Express Delivery</option>
+                        <option>Premium Express</option>
+                        <option>Harzardous Materials</option>
+                    </select>
+                    <span asp-validation-for="ServiceLevel" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="signedAgreement" class="form-label fw-semibold">
+                        <i class="bi bi-file-pdf-fill text-danger"></i> The Signed Agreement (PDF's Only)
+                    </label>
+                    <input type="file" name="signedAgrrement" id="signedAgreement" class="form-control" accept=".pdf"/>
+                    <div class="form-text">Upload the client's signed contract document (PDF, max size is 10MB).</div>
+                    <span asp-validation-for="SignedAgreementPath" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success me-2">
+                    <i class="bi bi-save"></i> Create Contract
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

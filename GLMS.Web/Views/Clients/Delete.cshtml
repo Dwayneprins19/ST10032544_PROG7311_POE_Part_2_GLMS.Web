@@ -1,0 +1,29 @@
+﻿@model GLMS.Web.Models.Client
+@{
+    ViewData["Title"] = "Delete Client";
+}
+
+<h2 class="text-danger"><i class="bi bi-exclamation-triangle-fill"></i>Delete Client</h2>
+
+<div class="alert alert-warning">
+    <strong>Warning:</strong> Deleting the client will remove the contracts and service requets. That can not be undone.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Company Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Region</dt>
+    <dd class="col-sm-9">@Model.Region</dd>
+    <dt class="col-sm-3">Contracts</dt>
+    <dd class="col-sm-9">@Model.Contracts.Count contract(s) will be deleted</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id"/>
+    <button type="submit" class="btn btn-danger me-2">
+        <i class="bi bi-trash"></i> Yes, Delete
+    </button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

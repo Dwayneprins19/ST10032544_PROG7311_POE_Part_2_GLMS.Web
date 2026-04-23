@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="p-5 mb-4 bg-dark text-white rounded-3 shadow">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">Global Logistics Management System</h1>
+        <p class="col-md-8 fs-4">Welcome to Techmove's freight management platform. Manage clients, contracts, as well as service requests.</p>
+        <a class="btn btn-warning btn-lg" asp-controller="Clients" asp-action="Index">
+            <i class="bi bi-arrow-right-circle"></i>Get Started
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 border shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-people-fill fs-1 text-primary"></i>
+                <h5 class="card-title mt-2">Clients</h5>
+                <p class="card-text text-muted">Manage clients and their contract details.</p>
+                <a asp-asp-controller="Clients" asp-action="Index" class="btn btn-outline-primary">View Clients</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-people-fill fs-1 text-success"></i>
+                <h5 class="card-title mt-2">Contracts</h5>
+                <p class="card-text text-muted">Keep track of the contracts and upload the signed agreements.</p>
+                <a asp-asp-controller="Clients" asp-action="Index" class="btn btn-outline-primary">View Contracts</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-people-fill fs-1 text-warning"></i>
+                <h5 class="card-title mt-2">Service Request</h5>
+                <p class="card-text text-muted">Create an dtrack service jobs.</p>
+                <a asp-asp-controller="Clients" asp-action="Index" class="btn btn-outline-primary">View Requests</a>
+            </div>
+        </div>
+    </div>
+</div>

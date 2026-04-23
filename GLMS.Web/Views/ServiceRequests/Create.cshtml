@@ -1,0 +1,67 @@
+﻿@model GLMS.Web.ViewModels.ServiceRequestCreateViewModel
+@{
+    ViewData["Title"] = "New Service Request";
+}
+
+<h2><i class="bi bi-clipboard-plus-fill text-primary"></i>New Service Request</h2>
+<p class="text-muted">
+    Contract for <strong>@Model.ContractClientName</strong> — Service Level: <strong>@Model.ContractServiceLevel</strong>
+</p>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="alert alert-info">
+            <i class="bi bi-currency-exchange me-2"></i>
+            <strong>Live Exchange:</strong>1 USD = R <span id="rateDisplay">@Model.CurrentExchangeRate.ToString("F4")</span>
+                <small class="text-muted ms-2">(fetched live from ExchangeRate-API)</small>
+        </div>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <input type="hidden" asp-for="ContractId" />
+            <input type="hidden" asp-for="CurrentExchangeRate" />
+            <input type="hidden" asp-for="ContractClientName" />
+            <input type="hidden" asp-for="ContractServiceLevel" />
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label fw-semibold"></label>
+                <textarea asp-for="Description" class="from-control" rows="3" placeholder="e.g. Freight coordination for 3 containers from Cape Town to Amsterdam"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CostUSD" class="form-label fw-semibold"></label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input asp-for="CostUSD" class="form-control" type="number" step="0.01" min="0.01" id="costUsdInput" placeholder="e.g. 1750.00" />
+                </div>
+                <div class="form-text">Automatically calculated by using the live rate.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary me-2">
+                <i class="bi bi-save"></i> Submit Request
+            </button>
+            <a asp-controller="Contracts" asp-action="Details" asp-route-id="@Model.ContractId" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+@{
+        await Html.RenderPartialAsync("_ValidationScriptPartial");
+    }
+    <script>
+        const rate = parseFloat('@Model.CurrentExchangeRate');
+        const usdInput = document.getElementById('costUsdInput');
+        const zarPreview = document.getElementById('zarPreview');
+
+        function updateZarPreview() {
+            const usd = parseFloat(usedInput.value) || 0;
+            const zar = (usd * rate).toFixed(2);
+            zarPreview.value = usd > 0 ? '${parseFloat(zar).toLocaleString('en-ZA', {minimumFractionDigits: 2})}' : '';
+        }
+
+        usdInput.addEventListener('input', updateZarPreview);
+        updateZarPreview();
+    </script>
+}

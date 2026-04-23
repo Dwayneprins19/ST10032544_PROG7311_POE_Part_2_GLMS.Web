@@ -1,0 +1,77 @@
+﻿@model GLMS.Web.Models.Contract
+@{
+    ViewData["Title"] = "Edit Contract";
+}
+
+<h2><i class="bi bi-pencil-square text-warning"></i> Edit the Contract</h2>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id"/>
+            <input type="hidden" asp-for="SignedAgreementPath"/>
+            <input type="hidden" asp-for="SignedAgreementFileName"/>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="ClientId" class="form-label fw-semibold">Client</label>
+                <select asp-for="ClientId" asp-items="ViewBag.ClientId" class="form-select"></select>
+                <span asp-validation-for="ClientId" class="text-danger small"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StartDate" class="form-label fw-semibold"></label>
+                    <input asp-for="StartDate" class="from-control" type="date"/>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EndDate" class="form-label fw-semibold"></label>
+                    <input asp-for="EndDate" class="from-control" type="date"/>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label fw-semibold"></label>
+                <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<GLMS.Web.Models.ContractStatus>()"></select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ServiceLevel" class="form-label fw-semibold"></label>
+                <select asp-for="ServiceLevel" class="form-select">
+                    <option>Standard Freight</option>
+                    <option>Express Delivery</option>
+                    <option>Premium Express</option>
+                    <option>Hazradous Materials</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                @if (!string.IsNullOrEmpty(Model.SignedAgreementPath))
+                    {
+                        <div class="alert alert-info d-flex align-items-center">
+                            <i class="bi bi-file-pdf-fill text-danger me-2"></i>
+                            Current file: <strong class="ms-1">@Model.SignedAgreementFileName</strong>
+                            <a asp-action="Download" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-success ms-auto">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </div>
+                    }
+                    <label for="signedAgreement" class="form-label fw-semibold">
+                        Replace Signed Agreement (PDF's only)
+                    </label>
+                    <input type="file" name="SignedAgreement" id="signedAgreement" class="form-control" accept=".pdf"/>
+            </div>
+
+            <button type="submit" class="btn btn-warning me-2">
+                <i class="bi bi-save"></i> Update Contract
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

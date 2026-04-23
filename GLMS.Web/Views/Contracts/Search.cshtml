@@ -1,0 +1,84 @@
+﻿@model GLMS.Web.ViewModels.ContractSearchViewModel
+@{
+    ViewData["Title"] = "Search Contracts";
+}
+
+<h2><i class="b bi-search text-secondary"></i>Search Contracts</h2>
+<p class="text-muted">Below you can searcxh and find contracts based on date or status</p>
+
+<form asp-action="Search" method="get">
+    <input type="hidden" name="HasSearched" value="true"/>
+    <div class="row g-3 align-items-end mb-4">
+        <div class="col-md-3">
+            <label asp-for="StartDateFrom" class="form-label fw-semibold"></label>
+            <input asp-for="StartDateFrom" class="from-control" type="date"/>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="StartDateTo" class="form-label fw-semibold"></label>
+            <input asp-for="StartDateTo" class="from-control" type="date"/>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="StatusFilter" class="form-label fw-semibold"></label>
+            <input asp-for="StatusFilter" class="from-control" asp-items="Html.GetEnumSelectList<GLMS.Wed.ContractStatus>()"/>
+                <option value=""> All Statuses </option>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </div>
+</form>
+
+@if (Model.HasSearched)
+{
+    <h5>Results <span class="badge bg-secondary">@Model.Results.Count found</span></h5>
+
+    @if (!Model.Results.Any())
+    {
+        <div class="alert alert-info">No contracts matched your search criteria.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover shadow-sm align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Client</th>
+                        <th>Service Level</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th>Requests</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var contract in Model.Results)
+                    {
+                        <tr>
+                            <td>@contract.Client?.Name</td>
+                            <td>@contract.ServiceLevel</td>
+                            <td>@contract.StartDate.ToShortDateString()</td>
+                            <td>@contract.EndDate.ToShortDateString()</td>
+                            <td>
+                                <span class="badge bg-@(contract.Status switch {
+                                    GLMS.Web.Models.ContractStatus.Active => "success",
+                                    GLMS.Web.Models.ContractStatus.Draft => "secondary",
+                                    GLMS.Web.Models.ContractStatus.Expired => "danger",
+                                    _ => "warning"
+                                })">@contract.Status</span>
+                            </td>
+                            <td>@contract.ServiceRequests.Count</td>
+                            <td>
+                                <a asp-controller="Contracts" asp-action="Details" asp-route-id="@contract.Id" class="btn btn-sm btn-outline-info">
+                                    <i class="bi bi-eye"></i> View
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

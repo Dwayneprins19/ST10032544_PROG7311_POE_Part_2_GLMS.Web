@@ -1,0 +1,52 @@
+﻿@model GLMS.Web.Models.Client
+@{
+    ViewData["Title"] = "New Client";
+}
+
+<h2><i class="bi bi-person-plus-fill text-primary"></i> New Client</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-semibold"></label>
+                <input asp-for="Name" class="form-control" placeholder="Meridian Global Trade"/>
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold"></label>
+                <input asp-for="Email" class="form-control" type="email"/>
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Phone" class="form-label fw-semibold"></label>
+                <input asp-for="Phone" class="form-control" placeholder="Optional"/>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Region" class="form-label fw-semibold"></label>
+                <select asp-for="Region" class="form-select">
+                    <option value=""> Select Region </option>
+                    <option>North America</option>
+                    <option>Europe</option>
+                    <option>Africa</option>
+                    <option>Asia</option>
+                    <option>South America</option>
+                </select>
+                <span asp-validation-for="Region" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary me-2">
+                <i class="bi bi-save"></i> Save Client
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
